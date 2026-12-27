@@ -57,12 +57,18 @@ static void set_button_released(int port, int button, bool state) {
 	data[port - V5_PORT_CONTROLLER_1].button_released[button] = state;
 }
 
-int32_t controller_is_connected(controller_id_e_t id) {
+int32_t controller_get_connection_status(controller_id_e_t id) {
 	uint8_t port;
 	CONTROLLER_PORT_MUTEX_TAKE(id, port)
 	int32_t rtn = vexControllerConnectionStatusGet(id);
 	internal_port_mutex_give(port);
 	return rtn;
+}
+
+int32_t controller_is_connected(controller_id_e_t id) {
+	int32_t status = controller_get_connection_status(id);
+	if (status == PROS_ERR) return PROS_ERR;
+	return status != 0;
 }
 
 int32_t controller_get_analog(controller_id_e_t id, controller_analog_e_t channel) {

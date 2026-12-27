@@ -20,6 +20,10 @@ using namespace pros::c;
 
 Controller::Controller(pros::controller_id_e_t id) : _id(id) {}
 
+std::int32_t Controller::get_connection_status(void) {
+	return controller_get_connection_status(_id);
+}
+
 std::int32_t Controller::is_connected(void) {
 	return controller_is_connected(_id);
 }
