@@ -48,6 +48,29 @@ class Controller {
 	explicit Controller(controller_id_e_t id);
 
 	/**
+	 * Gets the connection status of the controller.
+	 *
+	 * This function uses the following values of errno when an error state is
+	 * reached:
+	 * EACCES - Another resource is currently trying to access the controller
+	 * port.
+	 *
+	 * \return 0 if the controller is not connected, 1 if it is connected by cable,
+     * or 2 if it is connected over VEXnet.
+	 *
+	 * \b Example
+	 * \code
+	 * void status_display_controller(){
+	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *   if(master.get_connection_status() == 2) {
+	 * 	   pros::lcd::print(0, "Main controller is wireless!");
+	 *   }
+	 * }
+	 * \endcode
+	 */
+	std::int32_t get_connection_status(void);
+
+	/**
 	 * Checks if the controller is connected.
 	 *
 	 * This function uses the following values of errno when an error state is

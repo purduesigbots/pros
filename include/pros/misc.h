@@ -299,6 +299,33 @@ namespace c {
 #endif
 
 /**
+ * Gets the connection status of the controller.
+ *
+ * This function uses the following values of errno when an error state is
+ * reached:
+ * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
+ * given.
+ * EACCES - Another resource is currently trying to access the controller port.
+ *
+ * \param id
+ *        The ID of the controller (e.g. the master or partner controller).
+ *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *
+ * \return 0 if the controller is not connected, 1 if it is connected by cable,
+ * or 2 if it is connected over VEXnet.
+ *
+ * \b Example
+ * \code
+ * void initialize() {
+ *   if (controller_get_connection_status(E_CONTROLLER_MASTER) == 2) {
+ *     // The master controller is wireless
+ *   }
+ * }
+ * \endcode
+ */
+int32_t controller_get_connection_status(controller_id_e_t id);
+
+/**
  * Checks if the controller is connected.
  *
  * This function uses the following values of errno when an error state is
@@ -316,9 +343,8 @@ namespace c {
  * \b Example
  * \code
  * void initialize() {
- *   if (competition_is_connected()) {
- *     // Field Control is Connected
- *     // Run LCD Selector code or similar
+ *   if (!controller_is_connected(E_CONTROLLER_MASTER)) {
+ *     // The master controller is not connected
  *   }
  * }
  * \endcode
