@@ -31,15 +31,12 @@
 #define MICRO_TO_NANO 1000
 
 void _exit(int status) {
-	extern void flush_output_streams();
-	flush_output_streams();
 	extern void ser_output_flush();
 	ser_output_flush();
 	rtos_suspend_all();
-	if(status != 0) dprintf(3, "Error %d\n", status); // kprintf
-	uint32_t start_time = millis();
-	static const uint32_t max_flush_time = 50;
-	while (vexSerialWriteFree(1) != 2048 || millis() - start_time > max_flush_time) {
+	const uint64_t start_time_us = vexSystemHighResTimeGet();
+	static const uint64_t max_flush_time_us = 50 * 1000;
+	while (vexSerialWriteFree(1) != 2048 && vexSystemHighResTimeGet() - start_time_us < max_flush_time_us) {
 		vexBackgroundProcessing();
 	}
 	vexSystemExitRequest();
